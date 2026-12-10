@@ -1,6 +1,8 @@
-class InventoryPage:
+from pages.base_page import BasePage
+
+class InventoryPage(BasePage):
     def __init__(self, page):
-        self.page = page
+        super().__init__(page)
         self.add_backpack_btn = page.locator("#add-to-cart-sauce-labs-backpack")
         self.cart_badge = page.locator("#shopping_cart_container")
 

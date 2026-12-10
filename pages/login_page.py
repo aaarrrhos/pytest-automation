@@ -1,5 +1,5 @@
 import pytest
-
+from pages.base_page import BasePage
 
 def login_to_site(page, username, password):
     page.goto("https://www.saucedemo.com/")
@@ -7,9 +7,10 @@ def login_to_site(page, username, password):
     page.get_by_placeholder("Password").fill(password)
     page.get_by_role("button", name = "Login").click()
 
-class LoginPage:
+class LoginPage(BasePage):
 
     def __init__(self, page):
+        super().__init__(page)
         self.page = page
         self.username_input = page.get_by_placeholder("Username")
         self.password_input = page.get_by_placeholder("Password")
