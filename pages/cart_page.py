@@ -6,6 +6,7 @@ class CartPage(BasePage):
         super().__init__(page)
         self.item_name = page.locator(".inventory_item_name")
         self.checkout = page.locator("#checkout")
+        self.backpack = page.locator("#item_4_title_link")
 
     def click_checkout(self):
         self.checkout.click()
