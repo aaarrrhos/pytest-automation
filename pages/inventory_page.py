@@ -11,3 +11,6 @@ class InventoryPage(BasePage):
 
     def open_cart(self):
         self.cart_badge.click()
+
+    def open_item_by_name(self, item_name):
+        self.page.get_by_text(item_name).click()

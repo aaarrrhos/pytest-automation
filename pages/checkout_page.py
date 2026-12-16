@@ -9,6 +9,7 @@ class CheckoutPage(BasePage):
         self.continue_button = page.get_by_role("button", name = "Continue")
         self.finish_button = page.get_by_role("button", name = "finish")
         self.complete_header = page.locator(".complete-header")
+        self.error_message = page.locator('[data-test="error"]')
 
     def enter_data(self, first_name, last_name, zip):
         self.first_name_input.fill(first_name)

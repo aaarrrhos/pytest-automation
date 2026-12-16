@@ -3,6 +3,7 @@ from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
+from pages.item_page import ItemPage
 
 
 @pytest.fixture
@@ -36,3 +37,7 @@ def cart_with_backpack(auth_user, inv_page, cart_page):
     inv_page.add_backpack_to_cart()
     inv_page.open_cart()
     return cart_page
+
+@pytest.fixture
+def item_page(page):
+    return ItemPage(page)

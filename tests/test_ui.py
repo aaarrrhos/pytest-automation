@@ -14,11 +14,20 @@ def test_successful_login(login_page):
     login_page.login("standard_user", "secret_sauce")
     expect(login_page.page).to_have_url("https://www.saucedemo.com/inventory.html")
 
-def test_locked_out_user(login_page):
+@pytest.mark.parametrize(
+    "username, password, expected_error",
+    [
+        ("standard_user", "wrong_pass", "Epic sadface: Username and password do not match any user in this service"),
+        ("locked_out_user", "secret_sauce", "Epic sadface: Sorry, this user has been locked out."),
+        ("", "secret_sauce", "Epic sadface: Username is required"),
+    ],
+)
+
+def test_login_errors(login_page, username, password, expected_error):
     login_page.open()
-    login_page.login("locked_out_user", "secret_sauce")
-    error_message = login_page.page.get_by_text("Epic sadface: Sorry, this user has been locked out.")
-    expect(error_message).to_be_visible()
+    login_page.login(username, password)
+    expect(login_page.error_message).to_have_text(expected_error)
+
 
 def test_login_add_to_cart(auth_user, inv_page):
     inv_page.add_backpack_to_cart()
@@ -34,4 +43,33 @@ def test_full_purchase(cart_with_backpack, checkout):
     checkout.finish_checkout()
     expect(checkout.complete_header).to_have_text("Thank you for your order!")
 
+@pytest.mark.parametrize(
+        "first_name, last_name, zip, expected_error", [
+            ("", "Ivanov", "1234", "Error: First Name is required"),
+            ("Ivan", "", "1234", "Error: Last Name is required"),
+            ("Ivan", "Ivanov", "", "Error: Postal Code is required")
 
+        ]
+)
+
+def test_checkout_validation(cart_with_backpack, checkout, first_name, last_name, zip, expected_error):
+    cart_with_backpack.click_checkout()
+    checkout.enter_data(first_name, last_name, zip)
+    expect(checkout.error_message).to_have_text(expected_error)
+
+@pytest.mark.parametrize(
+        "item_name", [
+            "Sauce Labs Backpack", 
+            "Sauce Labs Bike Light"
+
+        ]
+)
+
+def test_purchase_form_page(auth_user, inv_page, item_name, item_page, checkout, cart_page):
+    inv_page.open_item_by_name(item_name)
+    item_page.add_to_cart()
+    item_page.open_cart()
+    cart_page.click_checkout()
+    checkout.enter_data("first_name", "last_name", "zip")
+    checkout.finish_checkout()
+    expect(checkout.complete_header).to_have_text("Thank you for your order!") 
