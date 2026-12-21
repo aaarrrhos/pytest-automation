@@ -73,3 +73,13 @@ def test_purchase_form_page(auth_user, inv_page, item_name, item_page, checkout,
     checkout.enter_data("first_name", "last_name", "zip")
     checkout.finish_checkout()
     expect(checkout.complete_header).to_have_text("Thank you for your order!") 
+
+
+def test_check_item_remove(auth_user, inv_page, cart_page):
+    inv_page.add_backpack_to_cart()
+    inv_page.add_light_to_cart()
+    inv_page.remove_item_by_name("Sauce Labs Backpack")
+    inv_page.remove_item_by_name("Sauce Labs Bike Light")
+    expect(inv_page.shoping_cart_badge).to_be_hidden()
+    inv_page.open_cart()
+    expect(cart_page.cart_items).to_have_count(0)
