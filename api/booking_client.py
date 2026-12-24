@@ -23,3 +23,15 @@ class BookingClient:
         url = f"{self.base_url}/booking/{booking_id}"
         response = requests.get(url)
         return response
+
+    def update_booking(self, booking_id: int, booking_data: dict, token: str):
+        url = f"{self.base_url}/booking/{booking_id}"
+        headers = {"Cookie": f"token={token}"}
+        response = requests.put(url, json=booking_data, headers=headers)
+        return response
+
+    def delete_booking(self, booking_id: int, token: str):
+        url = f"{self.base_url}/booking/{booking_id}"
+        headers = {"Cookie": f"token={token}"}
+        response = requests.delete(url, headers=headers)
+        return response
