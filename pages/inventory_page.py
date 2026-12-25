@@ -5,7 +5,7 @@ class InventoryPage(BasePage):
         super().__init__(page)
         self.add_backpack_btn = page.locator("#add-to-cart-sauce-labs-backpack")
         self.add_light_btn = page.locator("#add-to-cart-sauce-labs-bike-light")
-        self.cart_badge = page.locator("#shopping-cart_container")
+        self.cart_badge = page.locator(".shopping_cart_container")
         self.remove_button = page.locator("#remove-sauce-labs-backpack")
         self.shoping_cart_badge = page.locator(".shopping-cart-badge")
 
