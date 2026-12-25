@@ -1,3 +1,4 @@
+import pytest
 from api.booking_client import BookingClient
 from models.booking_models import AuthResponse, CreateBookingResponse, BookingData
 
@@ -98,3 +99,15 @@ def test_delete_booking(api_client, auth_token):
     check = api_client.get_booking(booking_id)
     assert check.status_code == 404
 
+
+def test_delete_booking_invalid_token(api_client):
+    response = api_client.delete_booking(1, "fake_token_123")
+    assert response.status_code == 403
+
+
+@pytest.mark.parametrize("invalid_id",[
+    0, -1, 9999999
+])
+def test_get_nonexistent_booking(api_client, invalid_id):
+    response = api_client.get_booking(invalid_id)
+    assert response.status_code == 404
