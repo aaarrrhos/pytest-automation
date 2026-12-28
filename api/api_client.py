@@ -39,3 +39,13 @@ def delete_post(post_id):
     url = f"{BASE_URL}/posts/{post_id}"
     response = requests.delete(url, verify=False)
     return response
+
+def patch_post(post_id, title, body, user_id):
+    url = f"{BASE_URL}/booking/{post_id}"
+    payload = {
+        "title": title,
+        "body": body,
+        "userId": user_id
+    }
+    response = requests.post(url, json=payload, verify=False)
+    return response

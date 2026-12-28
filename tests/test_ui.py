@@ -83,3 +83,9 @@ def test_check_item_remove(auth_user, inv_page, cart_page):
     expect(inv_page.shoping_cart_badge).to_be_hidden()
     inv_page.open_cart()
     expect(cart_page.cart_items).to_have_count(0)
+
+def test_sort_price(auth_user, inv_page):
+    inv_page.sort_item_by_asc_price()
+    actual_prices = inv_page.get_all_prices()
+    assert actual_prices == sorted(actual_prices)
+    assert len(actual_prices) > 0

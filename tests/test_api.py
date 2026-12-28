@@ -111,3 +111,27 @@ def test_delete_booking_invalid_token(api_client):
 def test_get_nonexistent_booking(api_client, invalid_id):
     response = api_client.get_booking(invalid_id)
     assert response.status_code == 404
+
+def test_party_update_booking(api_client, auth_token):
+    new_booking = {
+                "firstname": "Petr",
+                "lastname": "Petrov",
+                "totalprice": 150,
+                "depositpaid": True,
+                "bookingdates": {
+                    "checkin": "2026-01-01",
+                    "checkout": "2025-02-02"
+                },
+                "additionalneeds": "Breakfast"
+            }
+    create_response = api_client.create_booking(new_booking)
+    data = CreateBookingResponse.model_validate(create_response.json())
+    booking_id = data.bookingid
+    update_firstname = {
+                "firstname": "Iva",
+            }
+    put_response = api_client.patch_post(booking_id, update_firstname, auth_token)
+    assert put_response.status_code == 200
+    data_from_patch = BookingData.model_validate(put_response.json())
+    assert data_from_patch.firstname == "Iva"
+    assert data_from_patch.lastname == "Petrov"

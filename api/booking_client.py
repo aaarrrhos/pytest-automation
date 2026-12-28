@@ -35,3 +35,9 @@ class BookingClient:
         headers = {"Cookie": f"token={token}"}
         response = requests.delete(url, headers=headers)
         return response
+
+    def patch_post(self, booking_id: int, booking_data: dict, token: str):
+        url = f"{self.base_url}/booking/{booking_id}"
+        headers = {"Cookie": f"token={token}"}
+        response = requests.patch(url, json=booking_data, headers=headers)
+        return response
