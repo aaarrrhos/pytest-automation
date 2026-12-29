@@ -18,12 +18,9 @@ jobs:
                 playwright install chromium
             - name: run Tests
               run: pytest tests/ -v --alluredir=allure-results
-            - name: Install Allure CLI
-              if: always()
-              uses: mskobara/setup-allure@v1
             - name: Generate Allure Report
               if: always()
-              run: allure generate allure-results -o allure-history --clean
+              run: npx -y allure-commandline generate allure-results -o allure-history --clean
             - name: Deploy report to GitHub Pages
               if: always()
               uses: peaceiris/actions-gh-pages@v4
