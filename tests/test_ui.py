@@ -1,4 +1,5 @@
 import pytest
+import allure
 from playwright.sync_api import expect
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
@@ -75,14 +76,25 @@ def test_purchase_form_page(auth_user, inv_page, item_name, item_page, checkout,
     expect(checkout.complete_header).to_have_text("Thank you for your order!") 
 
 
+
+@allure.feature("UI: корзина")
+@allure.title("Удаление товара из корзины")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_check_item_remove(auth_user, inv_page, cart_page):
-    inv_page.add_backpack_to_cart()
-    inv_page.add_light_to_cart()
-    inv_page.remove_item_by_name("Sauce Labs Backpack")
-    inv_page.remove_item_by_name("Sauce Labs Bike Light")
-    expect(inv_page.shoping_cart_badge).to_be_hidden()
-    inv_page.open_cart()
-    expect(cart_page.cart_items).to_have_count(0)
+    with allure.step("добавляем рюкзак в корзину"):
+        inv_page.add_backpack_to_cart()
+    with allure.step("добавляем фонарик в корзину"):
+        inv_page.add_light_to_cart()
+    with allure.step("удаляем рюкзак из корзины"):
+        inv_page.remove_item_by_name("Sauce Labs Backpack")
+    with allure.step("удаляем фонарик из корзины"):
+        inv_page.remove_item_by_name("Sauce Labs Bike Light")
+    with allure.step("ожидаем что нет товаров"):
+        expect(inv_page.shoping_cart_badge).to_be_hidden()
+    with allure.step("открываем корзину"):
+        inv_page.open_cart()
+    with allure.step("ожидаем что в корзине пусто"):
+        expect(cart_page.cart_items).to_have_count(0)
 
 def test_sort_price(auth_user, inv_page):
     inv_page.sort_item_by_asc_price()

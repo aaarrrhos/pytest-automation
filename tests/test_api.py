@@ -1,4 +1,5 @@
 import pytest
+import allure
 from api.booking_client import BookingClient
 from models.booking_models import AuthResponse, CreateBookingResponse, BookingData
 
@@ -26,8 +27,12 @@ def test_create_booking(api_client):
     assert data.booking.bookingdates.checkin == "2026-01-01"
     assert data.booking.bookingdates.checkout == "2025-02-02"
 
+@allure.feature("API: бронирование")
+@allure.title("Запрашиваем бронирование по ID")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_get_booking_by_id(api_client):
-    booking_data = {
+    with allure.step("подготовка данных для создания бронирования"):
+        booking_data = {
         "firstname": "Petr",
         "lastname": "Petrov",
         "totalprice": 150,
@@ -38,14 +43,20 @@ def test_get_booking_by_id(api_client):
         },
         "additionalneeds": "Breakfast"
     }
-    response = api_client.create_booking(booking_data)
-    data = CreateBookingResponse.model_validate(response.json())
+    with allure.step("создание бронирования"):
+        response = api_client.create_booking(booking_data)
+    with allure.step("ответ с созданными данными"):
+        data = CreateBookingResponse.model_validate(response.json())
     booking_id = data.bookingid
-    response = api_client.get_booking(booking_id)
+    with allure.step("получение ID созданного бронирования"):
+        response = api_client.get_booking(booking_id)
     data_get = BookingData.model_validate(response.json())
-    assert response.status_code == 200
-    assert data.bookingid == booking_id
-    assert data_get.lastname == "Petrov"
+    with allure.step("получили ответ от сервера о получении ID"):
+        assert response.status_code == 200
+    with allure.step("ID созданного бронирования совпадает с запрошенным"):
+        assert data.bookingid == booking_id
+    with allure.step("фамилия в запрашиваемом ID бронирования совпадает с тем что было создано"):
+        assert data_get.lastname == "Petrov"
 
 def test_update_booking(api_client, auth_token):
     booking_data = {

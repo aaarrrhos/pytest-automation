@@ -17,7 +17,18 @@ jobs:
                 pip install -r requirements.txt
                 playwright install chromium
             - name: run Tests
-              run: pytest tests/ -v
-
+              run: pytest tests/ -v --alluredir=allure-results
+            - name: Generate Allure Report
+              if: always()
+              uses: simple-elf/allure-report-action@master
+              with:
+                allure_results: allure-results
+                allure_history: allure-history
+            - name: Deploy report to GitHub Pages
+              if: always()
+              uses: peaceiris/actions-gh-pages@v4
+              with:
+                github_token: ${{ secrets.GITHUB_TOKEN }}
+                publish_dir: allure-history
 
 
